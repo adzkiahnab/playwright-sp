@@ -1,5 +1,5 @@
 import {type Locator, type Page } from '@playwright/test';
-import {NAVIGATION} from '../util/test-data';
+import {NAVIGATION} from '../utils/test-data';
 
 export class InventoryPage {
   readonly page: Page;

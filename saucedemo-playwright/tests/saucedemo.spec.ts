@@ -1,15 +1,15 @@
 import { test, expect } from '../fixtures/base.fixture';
-import { USERS, NAVIGATION } from '../util/test-data';
+import { USERS, NAVIGATION } from '../utils/test-data';
 
 test.describe('SauceDemo Authentication login', () => {
 	test('TCP-SLOG-001 + allow valid user to log in', async ({ page, loginPage, inventoryPage }) => {
 		await loginPage.navigateToLoginPage();
     await expect(page).toHaveTitle('Swag Labs');
-		await loginPage.login(
+    await loginPage.login(
 			USERS.STANDARD_USER.username,
 			USERS.STANDARD_USER.password,
 		);
-		await expect(page).toHaveURL(NAVIGATION.inventory);
+    await expect(page).toHaveURL(NAVIGATION.inventory);
     await expect(page).toHaveTitle('Swag Labs');
     await expect(inventoryPage.shoppingCartLink).toBeVisible();
     await expect(inventoryPage.inventoryList).toBeVisible();
